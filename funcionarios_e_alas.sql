@@ -9,9 +9,7 @@ CREATE TABLE funcionarios (
     cargo VARCHAR(15) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
-    ativo BOOLEAN DEFAULT TRUE,
-    token_recuperacao VARCHAR(255),
-    expiracao_token DATETIME
+    ativo BOOLEAN DEFAULT TRUE
 );
 
 CREATE TABLE alas_hospital (
