@@ -1,15 +1,15 @@
 
 -- aqui sao os funcionarios e quantas triagens realizaram
   
-SELECT f.nome_funcionario, COUNT(t.id_triagem) AS total
+SELECT 
+    f.nome_funcionario, 
+    COUNT(t.id_triagem) AS "total de atendimentos"
 FROM funcionarios f
 INNER JOIN triagens t
-ON f.id_funcionario = t.id_funcionario
+    ON f.id_funcionario = t.id_funcionario
 GROUP BY f.nome_funcionario;
 
 
--- aqui quantidade de funcionários por ala
--- -----------------------------------------------------
 SELECT a.divisao AS ala, COUNT(d.funcionario_resp) AS total_funcionarios
 FROM alas_hospital a
 LEFT JOIN divisao_trabalho d
