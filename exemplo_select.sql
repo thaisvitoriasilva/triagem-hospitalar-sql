@@ -1,4 +1,4 @@
--consulta da paciente 'Dalva'
+-- consulta da paciente 'Dalva'
 
 SELECT id_paciente, codigo, nome
 FROM pacientes
