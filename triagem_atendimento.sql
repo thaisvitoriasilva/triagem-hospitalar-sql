@@ -20,7 +20,7 @@ CREATE TABLE atendimentos (
     forma_chegada VARCHAR(30) NOT NULL CHECK (forma_chegada IN ('Própria', 'SAMU', 'Bombeiros', 'Transferência', 'Outro')),
     possui_acompanhante BOOLEAN DEFAULT FALSE,
     nome_acompanhante VARCHAR(100),
-    status VARCHAR(30) DEFAULT 'Aguardando triagem',
+    status VARCHAR(30) DEFAULT 'Aguardando' CHECK (status IN ('Aguardando', 'Em triagem', 'Em espera', 'Encaminhado', 'Em atendimento', 'Finalizado')),
     FOREIGN KEY (id_pacientes) REFERENCES pacientes(id_pacientes),
     FOREIGN KEY (id_funcionario) REFERENCES funcionarios(id_funcionario)
 );
@@ -96,12 +96,12 @@ INSERT INTO pacientes (nome, numero_carteirinha, cpf, data_nascimento, sexo, ema
 ('João Silva', '10.4104.42', '999.888.777-04', '1984-03-15', 'M', 'joao.silva@email.com', '(19) 98111-0104', 'A+', 'Dipirona');
 
 INSERT INTO atendimentos (id_atendimento, id_pacientes, id_funcionario, data_hora_chegada, forma_chegada, possui_acompanhante, nome_acompanhante, status) VALUES
-(101, 2, 3, '2026-12-01 16:10:00', 'Própria', TRUE, 'Cláudia Mendes', 'Em atendimento'),
-(102, 3, 3, '2026-12-01 16:40:00', 'Própria', FALSE, NULL, 'Aguardando triagem'),
-(103, 5, 3, '2026-12-01 17:05:00', 'Bombeiros', FALSE, NULL, 'Aguardando classificação'),
-(104, 51, 3, '2026-12-01 17:30:00', 'SAMU', FALSE, NULL, 'Aguardando triagem'),
-(105, 6, 3, '2026-12-01 17:50:00', 'Própria', TRUE, 'Luciana Rocha', 'Aguardando triagem'),
-(106, 1, 3, '2026-12-01 15:20:00', 'Transferência', TRUE, 'Roberto Silva Júnior', 'Finalizado');
+(101, 2, 3, '2026-12-01 16:10:00', 'Própria', TRUE, 'Cláudia Mendes', 'Em espera'),
+(102, 3, 3, '2026-12-01 16:40:00', 'Própria', FALSE, NULL, 'Aguardando'),
+(103, 5, 3, '2026-12-01 17:05:00', 'Bombeiros', FALSE, NULL, 'Encaminhado'),
+(104, 51, 3, '2026-12-01 17:30:00', 'SAMU', FALSE, NULL, 'Aguardando'),
+(105, 6, 3, '2026-12-01 17:50:00', 'Própria', TRUE, 'Luciana Rocha', 'Em triagem'),
+(106, 1, 3, '2026-12-01 15:20:00', 'Transferência', TRUE, 'Roberto Silva Júnior', 'Em atendimento');
 
 INSERT INTO triagens (id_atendimento, id_funcionario, queixa_principal, inicio_sintomas, data_hora_triagem) VALUES
 (101, 1, 'Dor abdominal intensa', 'Desde a manhã', '2026-12-01 16:20:00'),
@@ -133,9 +133,9 @@ INSERT INTO sinais_vitais (id_triagem, pressao_sistolica, pressao_diastolica, fr
 (3, 150, 90, 108, 37.2, 94, 110, 8),
 (4, 140, 88, 102, 39.1, 93, 180, 3);
 
--- Depois da triagem do João, o atendimento segue para a classificação de risco (tela 9)
+-- Depois da triagem e da classificação, o João passa a esperar o atendimento médico
 UPDATE atendimentos
-SET status = 'Aguardando classificação'
+SET status = 'Em espera'
 WHERE id_atendimento = 104;
 
 -- =========================================
@@ -163,7 +163,7 @@ INNER JOIN funcionarios f ON t.id_funcionario = f.id_funcionario
 INNER JOIN sinais_vitais sv ON sv.id_triagem = t.id_triagem
 WHERE a.id_atendimento = 104;
 
--- 2. Quantos pacientes há em cada etapa (sendo atendidos, aguardando, finalizados)
+-- 2. Quantos pacientes há em cada etapa (aguardando, em triagem, em espera, em atendimento)
 SELECT
     status,
     COUNT(*) AS total_pacientes
