@@ -1,5 +1,3 @@
-# triagem-hospitalar-sql
+# Projeto Triagem - BD 
 
-Projeto da disciplina de Banco de Dados. O banco de dados dá suporte a uma
-pagina na web de triagem hospitalar com cadastro do paciente, classificação de risco,
-fila de atendimento.
+O seguinte projeto tem como objetivo esquematizar um banco de dados para um sistema de triagem hospitalar. Tendo como publico alvo funcionários da enfermaria e recepcionistas. 
