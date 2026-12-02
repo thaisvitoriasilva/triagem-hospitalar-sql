@@ -1,7 +1,7 @@
 -- consulta da paciente 'Dalva'
 
-SELECT id_paciente, codigo, nome
+SELECT id_pacientes, numero_carteirinha, nome
 FROM pacientes
-WHERE codigo LIKE '%23.4521%'
+WHERE numero_carteirinha LIKE '%234521%'
    OR nome LIKE '%Dalva%'
 ORDER BY nome;
