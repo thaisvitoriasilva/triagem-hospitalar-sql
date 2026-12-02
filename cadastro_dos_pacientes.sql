@@ -1,3 +1,5 @@
+-- As seguintes tabelas organizam os dados de cadastro dos pacientes na recepção, os planos de saúde e relacionar ambos. O DATABASE utilizado é ficticio. 
+
 CREATE DATABASE IF NOT EXISTS triagem_hospital;
 USE triagem_hospital;
 
