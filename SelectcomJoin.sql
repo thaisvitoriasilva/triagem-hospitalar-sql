@@ -1,5 +1,5 @@
 
-- aqui sao os funcionarios e quantas triagens realizaram
+-- aqui sao os funcionarios e quantas triagens realizaram
   
 SELECT f.nome_funcionario, COUNT(t.id_triagem) AS total
 FROM funcionarios f
@@ -16,7 +16,7 @@ LEFT JOIN divisao_trabalho d
 ON a.divisao = d.divisao
 GROUP BY a.divisao;
 
-- quem trabalha em cada ala
+-- quem trabalha em cada ala
 
 SELECT a.divisao AS ala, f.nome_funcionario, f.cargo
 FROM alas_hospital a
