@@ -1,8 +1,6 @@
 USE triagem_hospital;
 
--- =========================================================================
 -- 2.1 DADOS DE EXEMPLO DA FILA DE ATENDIMENTO (DML)
--- =========================================================================
 
 -- Alas de destino usadas na fila (entram depois das 5 de funcionarios_e_alas.sql)
 INSERT INTO alas_hospital (divisao) VALUES
@@ -45,9 +43,7 @@ WHERE id_atendimento = 106;
 INSERT INTO atendimentos (id_atendimento, id_pacientes, id_funcionario, data_hora_chegada, forma_chegada, possui_acompanhante, nome_acompanhante, status, id_ala, tempo_espera_min, data_hora_atualizacao) VALUES
 (107, 7, 3, '2026-12-01 16:40:00', 'Própria', FALSE, NULL, 'Aguardando', NULL, 30, '2026-12-01 17:10:00');
 
--- =========================================================================
 -- 2.2 CONSULTAS DA FILA DE ATENDIMENTO (/fila-de-atendimento) (DQL)
--- =========================================================================
 
 -- Card 1: Em triagem
 SELECT COUNT(*) AS em_triagem
@@ -107,11 +103,9 @@ WHERE a.status IN ('Em espera', 'Em atendimento')
 GROUP BY nr.cor, a.status, nr.prioridade
 ORDER BY nr.prioridade ASC;
 
--- =========================================================================
 -- 2.3 PAINEL ADICIONAR/ALTERAR PACIENTE (/adicionaralterar-paciente) (DQL e DML)
--- =========================================================================
-
 -- Carrega os dados do paciente selecionado no painel de edição
+
 SELECT
     p.numero_carteirinha AS prontuario,
     p.nome AS nome,
