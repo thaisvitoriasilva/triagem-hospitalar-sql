@@ -1,8 +1,6 @@
 USE triagem_hospital;
 
--- =========================================================================
 -- 1.1 ESTRUTURA DAS TABELAS DO DASHBOARD (DDL)
--- =========================================================================
 
 CREATE TABLE salas_triagem (
     id_sala INT AUTO_INCREMENT PRIMARY KEY,
@@ -35,9 +33,8 @@ ADD COLUMN tempo_espera_min INT NOT NULL DEFAULT 0 CHECK (tempo_espera_min >= 0)
 ADD COLUMN data_hora_atualizacao DATETIME DEFAULT CURRENT_TIMESTAMP,
 ADD CONSTRAINT fk_atendimentos_ala FOREIGN KEY (id_ala) REFERENCES alas_hospital(id_ala);
 
--- =========================================================================
 -- 1.2 DADOS DE EXEMPLO DO DASHBOARD (DML)
--- =========================================================================
+-
 
 INSERT INTO salas_triagem (nome_sala, status) VALUES
 ('Sala Triagem 01', 'Em uso'),
@@ -80,9 +77,8 @@ SET id_ala = 1,
     data_hora_atualizacao = '2026-12-01 17:53:00'
 WHERE id_atendimento = 105;
 
--- =========================================================================
+
 -- 1.3 CONSULTAS E AÇÕES DO DASHBOARD (DQL e DML)
--- =========================================================================
 
 -- Card 1: aguardando
 SELECT COUNT(*) AS aguardando
