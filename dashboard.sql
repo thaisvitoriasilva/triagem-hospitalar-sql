@@ -34,7 +34,6 @@ ADD COLUMN data_hora_atualizacao DATETIME DEFAULT CURRENT_TIMESTAMP,
 ADD CONSTRAINT fk_atendimentos_ala FOREIGN KEY (id_ala) REFERENCES alas_hospital(id_ala);
 
 -- 1.2 DADOS DE EXEMPLO DO DASHBOARD (DML)
--
 
 INSERT INTO salas_triagem (nome_sala, status) VALUES
 ('Sala Triagem 01', 'Em uso'),
