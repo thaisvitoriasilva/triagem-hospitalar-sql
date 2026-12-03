@@ -44,15 +44,9 @@ CREATE TABLE pacientes_planos (
 );
 
 INSERT INTO planos_saude (nome, ativo) VALUES
-('Unimed', TRUE),
-('Bradesco Saúde', TRUE),
-('Amil', TRUE),
-('SulAmérica', TRUE),
-('NotreDame Intermédica', TRUE),
-('Hapvida', TRUE),
-('Porto Seguro Saúde', TRUE),
-('Prevent Senior', TRUE);
-
+('Smart Basic', TRUE),
+('Smart Pro', TRUE),
+('Smart Premium +', TRUE);
 
 
 INSERT INTO pacientes (nome, numero_carteirinha, cpf, data_nascimento, sexo, email_paciente, telefone, tipo_sanguineo, alergias) VALUES
@@ -109,12 +103,11 @@ INSERT INTO pacientes (nome, numero_carteirinha, cpf, data_nascimento, sexo, ema
 
 
 INSERT INTO pacientes_planos (id_pacientes, id_planos_saude) VALUES
-(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 1), (9, 2), (10, 3),
-(11, 4), (12, 5), (13, 6), (14, 7), (15, 1), (16, 2), (17, 3), (18, 4), (19, 5), (20, 6),
-(21, 8), (22, 8), (23, 1), (24, 2), (25, 3), (26, 4), (27, 5), (28, 6), (29, 7), (30, 1),
-(31, 8), (32, 2), (33, 3), (34, 4), (35, 5), (36, 6), (37, 7), (38, 1), (39, 2), (40, 3),
-(41, 8), (42, 4), (43, 5), (44, 6), (45, 7), (46, 1), (47, 2), (48, 3), (49, 4), (50, 5);
-
+(1, 1), (2, 2), (3, 3), (4, 1), (5, 2), (6, 3), (7, 1), (8, 2), (9, 3), (10, 1),
+(11, 2), (12, 3), (13, 1), (14, 2), (15, 3), (16, 1), (17, 2), (18, 3), (19, 1), (20, 2),
+(21, 3), (22, 1), (23, 2), (24, 3), (25, 1), (26, 2), (27, 3), (28, 1), (29, 2), (30, 3),
+(31, 1), (32, 2), (33, 3), (34, 1), (35, 2), (36, 3), (37, 1), (38, 2), (39, 3), (40, 1),
+(41, 2), (42, 3), (43, 1), (44, 2), (45, 3), (46, 1), (47, 2), (48, 3), (49, 1), (50, 2);
 
 INSERT INTO contatos_emergencia (id_pacientes, nome, cpf, data_nascimento, sexo, parentesco, telefone, email, observacoes) VALUES
 (1, 'Roberto Silva Júnior', '555.666.777-01', '1985-06-15', 'M', 'Filho', '(11) 99988-7701', 'roberto.jr@email.com', 'Mora próximo ao hospital'),
