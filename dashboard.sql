@@ -156,7 +156,7 @@ ORDER BY f.nome_funcionario ASC;
 SELECT COUNT(*) AS total_pacientes
 FROM atendimentos;
 
--- Botão "Atualizar": atualiza a situação do paciente na triagem
+-- Atualização do dashboard: atualiza a situação do paciente na triagem
 UPDATE atendimentos
 SET status = 'Em triagem',
     data_hora_atualizacao = '2026-12-01 18:00:00'
